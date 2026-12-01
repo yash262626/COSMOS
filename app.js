@@ -251,8 +251,23 @@
       document.body.classList.remove('booting');
       const e = C.byId.earth.pos, sd = new V3(-e[0], -e[1], -e[2]).normalize();
       S.yaw = Math.atan2(sd.x, sd.z) + 0.95; S.pitch = 0.28; S.L = S.Lt = 8.35;
-      C.flyTo(C.byId.earth, { L: 7.42, dur: 5.5, intro: true });
-      C.ui.caption('THIRD PLANET FROM THE SUN', 'EARTH', 'Scroll out to travel from our planet to the edge of the observable universe.', 4200);
+      // deep links: #focus=saturn&L=8.5&pitch=0.3&sunside=1&info=1&view=2d&search=nebula&panel=discoveries&shot=1
+      const hp = new URLSearchParams(location.hash.slice(1)), fo = hp.get('focus') && C.byId[hp.get('focus')];
+      if (hp.get('shot')) { document.getElementById('loader').style.display = 'none'; document.getElementById('hint').style.display = 'none'; document.getElementById('caption').style.display = 'none'; }
+      if (fo) {
+        if (hp.get('info') === '1') C.ui.activate(fo); else C.flyTo(fo);
+        S.flight.t = S.flight.dur;
+        updateFlight(0);
+        if (hp.get('L')) S.L = S.Lt = parseFloat(hp.get('L'));
+        if (hp.get('pitch')) S.pitch = parseFloat(hp.get('pitch'));
+        if (hp.get('sunside')) { const p = fo.pos; const yp = C.yawPitchFor(new V3(-p[0], -p[1], -p[2]).normalize()); S.yaw = yp.yaw + parseFloat(hp.get('sunside')); }
+        if (hp.get('view') === '2d') setTimeout(() => C.setView2D(true), 50);
+      } else {
+        C.flyTo(C.byId.earth, { L: 7.42, dur: 5.5, intro: true });
+        C.ui.caption('THIRD PLANET FROM THE SUN', 'EARTH', 'Scroll out to travel from our planet to the edge of the observable universe.', 4200);
+      }
+      if (hp.get('search')) { C.ui.openSearch(); setTimeout(() => { const i = document.getElementById('searchInput'); i.value = hp.get('search'); i.dispatchEvent(new Event('input')); }, 80); }
+      if (hp.get('panel') === 'discoveries') document.querySelector('[data-nav=discoveries]').click();
     }, 450);
   }
   setTimeout(() => {

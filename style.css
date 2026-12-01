@@ -256,6 +256,17 @@ body.map-on #mapHud { display: block; }
 .mh-cursor { margin-top: 8px; font: 400 11px/1 var(--mono); color: var(--cyan); }
 
 /* ---------------- RESPONSIVE ---------------- */
+@media (max-height: 900px) {
+  #ladder { bottom: 104px; gap: 0; }
+  #ladder button { padding-top: 2px; padding-bottom: 2px; font-size: 9px; }
+  #telemetry { padding: 14px 18px 10px; }
+  .tl-grid { row-gap: 4px; margin-top: 10px; }
+  .tl-spark { display: none; }
+}
+@media (max-height: 800px) {
+  #telemetry .tl-grid dt:nth-of-type(n+7), #telemetry .tl-grid dd:nth-of-type(n+7) { display: none; }
+}
+@media (max-height: 700px) { #ladder { display: none; } }
 @media (max-width: 1180px) {
   #ladder { display: none; }
   #info { width: 340px; }

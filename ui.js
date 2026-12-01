@@ -401,13 +401,16 @@
     }
     const fp = f.pos, dE = Math.hypot(fp[0] - ep[0], fp[1] - ep[1], fp[2] - ep[2]);
     const isEarth = f.id === 'earth' || (f.kind === 'site' && f.body.id === 'earth');
-    $('tlDist').textContent = isEarth ? '0 · home world' : C.fmtDist(dE) + ' from Earth';
-    $('tlLy').textContent = isEarth ? '—' : (dE / C.LY > 0.01 ? C.nf(dE / C.LY, dE / C.LY < 100 ? 2 : 0) + ' ly' : C.fmtLight(dE));
+    const centred = f.id === 'universe' || f.id === 'cosmicweb';
+    $('tlDist').textContent = isEarth ? '0 · home world' : centred ? 'Centred on us' : C.fmtDist(dE) + ' from Earth';
+    $('tlLy').textContent = isEarth ? '—' : centred ? '46.5 billion ly (radius)' :(dE / C.LY > 0.01 ? C.nf(dE / C.LY, dE / C.LY < 100 ? 2 : 0) + ' ly' : C.fmtLight(dE));
     if (isEarth || (f.kind === 'site')) {
       const body = f.kind === 'site' ? f.body : f;
       const q = C.bodyQuat(body).invert(); const v = S.dir.clone().applyQuaternion(q);
       const lat = Math.asin(C.clamp(v.y, -1, 1)) / C.D2R, lon = Math.atan2(-v.z, v.x) / C.D2R;
       $('tlCoord').textContent = `${Math.abs(lat).toFixed(2)}°${lat >= 0 ? 'N' : 'S'} ${Math.abs(lon).toFixed(2)}°${lon >= 0 ? 'E' : 'W'}`;
+    } else if (centred) {
+      $('tlCoord').textContent = 'All directions';
     } else {
       const rd = C.threeToRaDec(fp[0] - ep[0], fp[1] - ep[1], fp[2] - ep[2]);
       $('tlCoord').textContent = `RA ${C.fmtRA(rd.ra)} · ${C.fmtDec(rd.dec)}`;
