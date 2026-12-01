@@ -10,10 +10,19 @@
 ![WebGL](https://img.shields.io/badge/WebGL-GLSL_shaders-990000?style=for-the-badge&logo=webgl&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/Vanilla_JS-no_build_step-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Data](https://img.shields.io/badge/Data-NASA_·_JPL_·_ESA-0B3D91?style=for-the-badge&logo=nasa&logoColor=white)
+![License](https://img.shields.io/badge/License-Proprietary_·_All_Rights_Reserved-red?style=for-the-badge)
 
 <img src="screenshots/earth.jpg" alt="COSMOS — Earth with live day/night terminator, city lights and clickable surface sites" width="100%">
 
 *Earth as it looks right now: the day/night line, city lights and clouds are driven by the real UTC time.*
+
+</div>
+
+---
+
+<div align="center">
+
+**[What is this?](#-what-is-this)** · **[Gallery](#️-gallery)** · **[Features](#-features)** · **[Controls](#️-controls)** · **[Run it](#️-run-it)** · **[How it works](#-how-it-works)** · **[Structure](#-project-structure)** · **[License](#-license)**
 
 </div>
 
@@ -173,6 +182,15 @@ app.js         renderer, log-scale camera, fly-to paths, input, deep links
 
 ---
 
+## 🧰 Tech at a glance
+
+- **Zero dependencies to install**: Three.js r149 loaded from CDN, everything else hand-written
+- **~240 KB of source**, 10 files, no bundler, no framework
+- **Custom GLSL shaders** for atmosphere, Sun, rings, galaxies and the CMB
+- **Graceful fallbacks**: every remote texture has a procedural backup
+
+---
+
 ## 🙏 Credits
 
 - **3D engine**: [Three.js](https://threejs.org)
@@ -181,6 +199,17 @@ app.js         renderer, log-scale camera, fly-to paths, input, deep links
 - **Reference images**: Wikipedia REST API / Wikimedia Commons (credit and licence on each image's source page)
 - **Orbital elements**: JPL Solar System Dynamics, *Approximate Positions of the Planets*
 - **Fonts**: Syncopate, Inter, JetBrains Mono (Google Fonts)
+
+## 📜 License
+
+**© 2026 Yash Dhanraj Ail. All Rights Reserved.**
+
+This is **proprietary software**, not open source. The code is public for viewing only.
+You may **not** copy, modify, distribute, host, or use any part of it (commercially or otherwise) without prior **written permission** from the author. See [`LICENSE`](LICENSE) for full terms.
+
+📩 For permission requests, contact via [GitHub](https://github.com/yash262626) or [LinkedIn](https://linkedin.com/in/yashail137code).
+
+---
 
 <div align="center">
 
