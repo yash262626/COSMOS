@@ -9,20 +9,10 @@
 ![Three.js](https://img.shields.io/badge/Three.js-r149-000000?style=for-the-badge&logo=three.js&logoColor=white)
 ![WebGL](https://img.shields.io/badge/WebGL-GLSL_shaders-990000?style=for-the-badge&logo=webgl&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/Vanilla_JS-no_build_step-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Data](https://img.shields.io/badge/Data-NASA_·_JPL_·_ESA-0B3D91?style=for-the-badge&logo=nasa&logoColor=white)
-![License](https://img.shields.io/badge/License-Proprietary_·_All_Rights_Reserved-red?style=for-the-badge)
 
 <img src="screenshots/earth.jpg" alt="COSMOS — Earth with live day/night terminator, city lights and clickable surface sites" width="100%">
 
-*Earth as it looks right now: the day/night line, city lights and clouds are driven by the real UTC time.*
-
-</div>
-
----
-
-<div align="center">
-
-**[What is this?](#-what-is-this)** · **[Gallery](#️-gallery)** · **[Features](#-features)** · **[Controls](#️-controls)** · **[Run it](#️-run-it)** · **[How it works](#-how-it-works)** · **[Structure](#-project-structure)** · **[License](#-license)**
+*The day/night line starts at the real UTC time. The clouds are a fixed picture.*
 
 </div>
 
@@ -35,7 +25,9 @@ It opens on a photorealistic Earth. Scroll out, and you travel smoothly, without
 
 > **Earth → Moon → Inner planets → Solar System → Kuiper Belt → Oort Cloud → Nearest stars → Milky Way → Local Group → Virgo Supercluster → Laniakea → Cosmic Web → Observable Universe**
 
-Every planet, moon, star, nebula, black hole and galaxy sits at its **real position**. Every one is **clickable** and shows scientifically sourced data.
+Planets, Earth's Moon, stars, nebulae and galaxies are placed using their **real directions and distances**. Every labelled object is **clickable** and opens a data panel.
+
+> **Not exact:** the other 13 moons have real orbit sizes, but their place on the orbit is made up. Ceres, Eris, Haumea, Makemake and the Voyagers are only roughly placed. Figures are rounded and were not individually checked.
 
 ---
 
@@ -44,7 +36,7 @@ Every planet, moon, star, nebula, black hole and galaxy sits at its **real posit
 <table>
 <tr>
 <td width="50%"><img src="screenshots/saturn.jpg" alt="Saturn"><br><b>Saturn</b>: real texture, Cassini Division, the planet's shadow on the rings, plus a live Wikipedia reference image</td>
-<td width="50%"><img src="screenshots/moon.jpg" alt="Moon"><br><b>The Moon</b>: LRO-derived surface map, tidally locked to Earth, with clickable Apollo sites and craters</td>
+<td width="50%"><img src="screenshots/moon.jpg" alt="Moon"><br><b>The Moon</b>: surface map, tidally locked to Earth, with clickable Apollo sites and craters</td>
 </tr>
 <tr>
 <td><img src="screenshots/solar-system.jpg" alt="Solar System"><br><b>Solar System</b>: today's planet positions from JPL orbital elements, plus the asteroid belt and Kuiper Belt</td>
@@ -70,8 +62,8 @@ Every planet, moon, star, nebula, black hole and galaxy sits at its **real posit
 
 | | |
 |---|---|
-| 🌍 **Earth** | NASA Blue Marble day map and Black Marble city lights · cloud layer · light scattering in the atmosphere · ocean sun-glint · day/night that matches real time · 19 clickable places (Everest, Chicxulub, Kennedy Space Center…) |
-| 🪐 **Solar System** | Sun · 8 planets · 5 dwarf planets · 13 major moons · asteroid belt (with the gaps Jupiter clears) · Jupiter's Trojan asteroids · Kuiper Belt · edge of the Sun's bubble · both Voyager probes |
+| 🌍 **Earth** | day map and night-side city lights · cloud layer · light scattering in the atmosphere · ocean sun-glint · day/night that starts at the real time · 19 clickable places (Everest, Chicxulub, Kennedy Space Center…) |
+| 🪐 **Solar System** | Sun · 8 planets · 5 dwarf planets · 14 moons · asteroid belt (with the gaps Jupiter clears) · Jupiter's Trojan asteroids · Kuiper Belt · edge of the Sun's bubble · both Voyager probes |
 | ⭐ **Interstellar** | 17 real nearby stars (Proxima, Sirius, TRAPPIST-1, Betelgeuse…) · Oort Cloud · distance rings in light-years |
 | 🌀 **Milky Way** | Procedural barred spiral with Scutum–Centaurus, Perseus, Sagittarius, Norma and Orion arms · Sagittarius A* · nebulae · star clusters · black holes (Cygnus X-1, Gaia BH1) |
 | 🌌 **Beyond** | Local Group (M31, M33, Magellanic Clouds…) · Virgo, Coma and Fornax clusters · Laniakea flow lines · Great Attractor · Boötes Void · Sloan Great Wall · JADES-GS-z14-0 · CMB shell |
@@ -153,13 +145,13 @@ As you zoom, the layers fade into each other. The point the camera looks at move
 - **Earth's rotation**: Greenwich sidereal time, so the day/night line is correct for the simulated UTC time.
 - **Stars, nebulae and galaxies**: placed from their real sky coordinates (RA/Dec or galactic) and measured distances.
 - **Galaxy tilts**: M31, M33, M51 and others use their published inclination and position angles.
-- **Very distant objects** use *comoving* distance (where they are now, not how far their light travelled); the info panel shows both.
+- **Very distant objects** use *comoving* distance (where they are now, not how far their light travelled); the info panel says so where this applies.
 
 ### Honest imagery
 
 | Source | Used for |
 |---|---|
-| NASA-derived texture maps | Earth (Blue Marble / Black Marble), Moon (LRO), planets |
+| Texture maps from public GitHub projects | Earth, Moon, planets. The original image sources were not checked. |
 | Wikipedia / Wikimedia Commons | Reference images in the info panels, tagged **Reference image** or **Illustration** |
 | Procedural (generated in code) | Galaxy, nebula and cosmic-web visuals, tagged **Procedural render**. Nothing generated is passed off as a photograph. |
 
@@ -171,7 +163,7 @@ As you zoom, the layers fade into each other. The point the camera looks at move
 index.html     page layout and HUD markup
 style.css      the 2150-style glass interface
 core.js        constants, coordinate frames, orbit maths, noise, formatting
-data.js        catalogue: ~120 objects, 27 surface sites, discoveries, scale stages
+data.js        catalogue: about 110 objects, 27 surface sites, discoveries, scale stages
 textures.js    remote texture loading and procedural fallbacks
 shaders.js     GLSL: Earth, atmosphere, Sun, rings, particles, Milky Way sky, CMB
 layers.js      the five scale layers and the galaxy and cosmic-web generators
@@ -182,34 +174,14 @@ app.js         renderer, log-scale camera, fly-to paths, input, deep links
 
 ---
 
-## 🧰 Tech at a glance
-
-- **Zero dependencies to install**: Three.js r149 loaded from CDN, everything else hand-written
-- **~240 KB of source**, 10 files, no bundler, no framework
-- **Custom GLSL shaders** for atmosphere, Sun, rings, galaxies and the CMB
-- **Graceful fallbacks**: every remote texture has a procedural backup
-
----
-
 ## 🙏 Credits
 
 - **3D engine**: [Three.js](https://threejs.org)
-- **Earth and Moon textures**: NASA Visible Earth / Black Marble / LRO, via the Three.js examples
-- **Planet textures**: Planet Pixel Emporium maps (via `threex.planets`), based on NASA/JPL imagery
+- **Earth and Moon textures**: from the Three.js examples
+- **Planet textures**: Planet Pixel Emporium maps (via `threex.planets`)
 - **Reference images**: Wikipedia REST API / Wikimedia Commons (credit and licence on each image's source page)
 - **Orbital elements**: JPL Solar System Dynamics, *Approximate Positions of the Planets*
 - **Fonts**: Syncopate, Inter, JetBrains Mono (Google Fonts)
-
-## 📜 License
-
-**© 2026 Yash Dhanraj Ail. All Rights Reserved.**
-
-This is **proprietary software**, not open source. The code is public for viewing only.
-You may **not** copy, modify, distribute, host, or use any part of it (commercially or otherwise) without prior **written permission** from the author. See [`LICENSE`](LICENSE) for full terms.
-
-📩 For permission requests, contact via [GitHub](https://github.com/yash262626) or [LinkedIn](https://linkedin.com/in/yashail137code).
-
----
 
 <div align="center">
 

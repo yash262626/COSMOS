@@ -96,8 +96,8 @@
       let mat, mesh, clouds = null;
       if (o.id === 'earth') {
         const blank = () => { const c = TX.canvas(4, 2); c.getContext('2d').fillRect(0, 0, 4, 2); return c; };
-        const day = TX.load('earthDay', G.earth, (t) => { mat.uniforms.dayMap.value = t; }, 'Earth surface (NASA Blue Marble)', '#1d3d6b');
-        const night = TX.load('earthNight', G.earthNight, (t) => { mat.uniforms.nightMap.value = t; }, 'Earth city lights (NASA Black Marble)', '#000');
+        const day = TX.load('earthDay', G.earth, (t) => { mat.uniforms.dayMap.value = t; }, 'Earth surface map', '#1d3d6b');
+        const night = TX.load('earthNight', G.earthNight, (t) => { mat.uniforms.nightMap.value = t; }, 'Earth city lights', '#000');
         const spec = TX.load('earthSpec', blank, (t) => { mat.uniforms.specMap.value = t; }, 'Ocean specular map', '#000');
         mat = SH.earth(day, night, spec);
         const cmat = SH.clouds(TX.load('earthClouds', G.clouds, (t) => { cmat.uniforms.map.value = t; }, 'Cloud layer', '#000'));
@@ -129,7 +129,7 @@
 
     // Earth's Moon
     const moon = C.byId.moon;
-    const moonMat = SH.planet(TX.load('moon', gens.moon, (t) => { moonMat.uniforms.map.value = t; }, 'Lunar surface map (LRO-derived)', '#8a8a8a'), null, 0, 0.012);
+    const moonMat = SH.planet(TX.load('moon', gens.moon, (t) => { moonMat.uniforms.map.value = t; }, 'Lunar surface map', '#8a8a8a'), null, 0, 0.012);
     const moonNode = new THREE.Group(); R.add(moonNode);
     const moonMesh = new THREE.Mesh(new THREE.SphereGeometry(moon.radius / U, 96, 64), moonMat); moonNode.add(moonMesh);
     const moonOrbit = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x9fb6d8, transparent: true, opacity: 0.5, depthWrite: false })); moonOrbit.frustumCulled = false; R.add(moonOrbit);

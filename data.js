@@ -1,4 +1,4 @@
-/* COSMOS — scientific catalog. Values from NASA planetary fact sheets, ESA, and peer-reviewed surveys (rounded). */
+/* COSMOS — scientific catalog. Rounded reference values, not individually checked against a source. */
 (function (C) {
   'use strict';
   const LY = C.LY, KM = 1000;
@@ -34,7 +34,7 @@
   P({ id: 'earth', name: 'Earth', radius: 6371 * KM, type: 'Terrestrial planet', wiki: 'Earth', tex: 'earthDay', color: '#6fb6ff', map: true,
     el: { a: 1.00000261, e: 0.01671123, i: -0.00001531, L: 100.46457166, Lr: 35999.37244981, w: 102.93768193, O: 0 }, pole: [0, 90], rot: 0.99727,
     stats: [['Diameter', '12,742 km (mean)'], ['Mass', '5.97 × 10²⁴ kg'], ['Gravity', '9.81 m/s²'], ['Temperature', '15 °C mean (−89 to 57 °C)'], ['Distance from Sun', '149.6 million km (1 AU)'], ['Orbital period', '365.26 days'], ['Rotation period', '23 h 56 m 4 s'], ['Atmosphere', 'N₂ 78% · O₂ 21% · Ar 0.9% · CO₂ 0.04%'], ['Moons', '1']],
-    facts: ['The only world known to host life — and liquid water on its surface.', 'About 71% of the surface is ocean.', 'Earth is the densest planet in the Solar System (5.51 g/cm³).', 'Day/night shading and city lights here use the real current UTC time.'] });
+    facts: ['The only world known to host life — and liquid water on its surface.', 'About 71% of the surface is ocean.', 'Earth is the densest planet in the Solar System (5.51 g/cm³).', 'Day/night shading here follows the simulation clock, which starts at the real current UTC time.'] });
   P({ id: 'mars', name: 'Mars', radius: 3389.5 * KM, type: 'Terrestrial planet', wiki: 'Mars', tex: 'mars', color: '#ff7a4d', atmo: [1.0, 0.6, 0.4], atmoK: 0.35,
     el: { a: 1.52371034, e: 0.0933941, i: 1.84969142, L: -4.55343205, Lr: 19140.30268499, w: -23.94362959, O: 49.55953891 }, pole: [317.68, 52.89], rot: 1.02596,
     stats: [['Diameter', '6,792 km'], ['Mass', '6.42 × 10²³ kg (0.107 Earth)'], ['Gravity', '3.71 m/s²'], ['Temperature', '−65 °C mean (−153 to 20 °C)'], ['Distance from Sun', '227.9 million km (1.52 AU)'], ['Orbital period', '687 days'], ['Rotation period', '24 h 37 m'], ['Atmosphere', 'CO₂ 95% · N₂ 2.8% · Ar 2%'], ['Moons', '2 (Phobos, Deimos)']],
@@ -203,7 +203,7 @@
     stats: [['Distance', '≈ 14,700 ly'], ['Stars', 'Millions']], facts: ['Second-brightest globular cluster, next to the Small Magellanic Cloud on the sky.'] });
   G({ id: 'cygx1', name: 'Cygnus X-1', kind: 'blackhole', radec: [C.hms(19, 58, 21.7), C.dms(35, 12, 6), 7200], radius: 6.3e4, viewL: 17.6, type: 'Stellar-mass black hole (X-ray binary)', wiki: 'Cygnus_X-1', tags: ['black hole'],
     stats: [['Distance', '≈ 7,200 ly'], ['Mass', '≈ 21 × Sun'], ['Companion', 'Blue supergiant HDE 226868']], facts: ['The first object widely accepted to be a black hole (1970s) — and the subject of a famous Hawking–Thorne bet.'] });
-  G({ id: 'gaiabh1', name: 'Gaia BH1', kind: 'blackhole', radec: [C.hms(17, 28, 41), C.dms(0, -34, 52), 1560], radius: 2.8e4, viewL: 17.3, type: 'Dormant stellar black hole', wiki: 'Gaia_BH1', tags: ['black hole'],
+  G({ id: 'gaiabh1', name: 'Gaia BH1', kind: 'blackhole', radec: [C.hms(17, 28, 41), -(34 / 60 + 52 / 3600), 1560], radius: 2.8e4, viewL: 17.3, type: 'Dormant stellar black hole', wiki: 'Gaia_BH1', tags: ['black hole'],
     stats: [['Distance', '≈ 1,560 ly'], ['Mass', '≈ 9.6 × Sun'], ['Discovered', '2022 (Gaia astrometry)']], facts: ['The nearest known black hole to Earth, found from the wobble of a Sun-like companion star.'] });
   G({ id: 'v404', name: 'V404 Cygni', kind: 'blackhole', radec: [C.hms(20, 24, 3.8), C.dms(33, 52, 2), 7800], radius: 2.7e4, viewL: 17.6, type: 'Stellar black hole (microquasar)', wiki: 'V404_Cygni', tags: ['black hole'],
     stats: [['Distance', '≈ 7,800 ly'], ['Mass', '≈ 9 × Sun']], facts: ['Erupted dramatically in 2015 after 26 quiet years.'] });

@@ -229,9 +229,11 @@
     (o.stats || []).forEach(([k, v], i) => { const d = document.createElement('div'); d.style.animationDelay = (0.05 * i) + 's'; d.innerHTML = `<dt>${k}</dt><dd>${v}</dd>`; stats.appendChild(d); });
     const facts = $('infoFacts'); facts.innerHTML = (o.facts && o.facts.length) ? '<h3>FIELD NOTES</h3>' + o.facts.map((f, i) => `<p style="animation-delay:${0.1 + i * 0.08}s">${f}</p>`).join('') : '';
     const notes = [];
+    if (o.kind === 'moon' && o.id !== 'moon') notes.push('Orbit size and period are real, but where the moon sits on its orbit is made up. Its surface is a procedural render.');
     if (o.approx) notes.push('Orbit drawn from approximate elements — position is indicative.');
     if (o.tex && C.tex.procedural[o.tex]) notes.push('Surface texture could not be loaded — showing a procedural render.');
     if (o.kind === 'galaxy' && o.layer !== 'galaxy') notes.push('3D appearance is a procedural render; positions use measured distances and sky coordinates.');
+    if (o.kind === 'dwarf' && !o.tex) notes.push('Surface is a procedural render.');
     if (o.kind === 'nebula') notes.push('3D appearance is a procedural render; position uses measured distance and sky coordinates.');
     $('infoNote').textContent = notes.join(' ');
     $('infoMap').hidden = !C.map2d.canShow(o.kind === 'site' ? o.body : o);
@@ -252,7 +254,7 @@
       x.drawImage(C.tex.galaxy({ type: o.kind === 'galaxy' && !o.elliptical ? 'spiral' : o.elliptical ? 'elliptical' : 'irregular', seed: o.name.length, size: 400 }), 120, 0, 400, 400);
     }
     const img = $('infoImg'); img.src = c.toDataURL('image/jpeg', 0.85); img.classList.add('ok'); img.parentNode.classList.add('loaded');
-    $('infoCap').innerHTML = isReal ? `<span class="tag real">TEXTURE MAP</span>Global surface map used for this render (NASA-derived imagery). ${why || ''}` : `<span class="tag proc">PROCEDURAL RENDER</span>Not an observation — generated visualisation. ${why || ''}`;
+    $('infoCap').innerHTML = isReal ? `<span class="tag real">TEXTURE MAP</span>Global surface map used for this render. ${why || ''}` : `<span class="tag proc">PROCEDURAL RENDER</span>Not an observation — generated visualisation. ${why || ''}`;
   }
   function loadImage(o) {
     const img = $('infoImg'), wrap = img.parentNode; img.classList.remove('ok'); wrap.classList.remove('loaded'); img.removeAttribute('src'); $('infoCap').textContent = 'Retrieving reference imagery…';
