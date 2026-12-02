@@ -1,0 +1,3 @@
+Maps in this folder: Solar System Scope, https://www.solarsystemscope.com/textures/
+License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Change made: 2k_earth_specular_map was converted from TIFF to JPEG. The app also lights and recolours the maps when it draws them.
