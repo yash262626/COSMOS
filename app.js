@@ -2,7 +2,7 @@
 (function (C) {
   'use strict';
   const fatal = (msg) => { const f = document.getElementById('fatal'); f.style.display = 'flex'; f.innerHTML = msg; document.getElementById('loader').classList.add('out'); };
-  if (!window.THREE) { fatal('COSMOS needs an internet connection the first time it loads (Three.js is served from a CDN).<br>Please connect and reload.'); return; }
+  if (!window.THREE) { fatal('The 3D engine (Three.js) could not be loaded.<br>Please reload the page.'); return; }
   const V3 = THREE.Vector3, D2R = C.D2R;
   const canvas = document.getElementById('gl');
   let renderer;
@@ -54,7 +54,7 @@
     projCam.updateProjectionMatrix(); C.sky.camera.updateProjectionMatrix();
     C.U.pxScale.value = (h * dpr) / (2 * Math.tan(25 * D2R));
     C.pxScaleCSS = h / (2 * Math.tan(25 * D2R));
-    C.sky.smat.uniforms.uDpr.value = dpr;
+    C.sky.smat.uniforms.uDpr.value = dpr; C.sky.fmat.uniforms.uDpr.value = dpr;
     C.W = w; C.H = h;
     C.map2d && C.map2d.resize();
   }
@@ -219,7 +219,9 @@
     if (!C.map2d.active) {
       renderer.clear();
       const skyOp = 1 - C.smooth(16.8, 18.8, S.L);
-      if (skyOp > 0.003) {
+      const farOp = 0.55 * C.smooth(17.5, 19.5, S.L) * (1 - C.smooth(24.5, 25.5, S.L));
+      C.sky.fmat.uniforms.uOpacity.value = farOp;
+      if (skyOp > 0.003 || farOp > 0.003) {
         C.sky.mat.uniforms.uOpacity.value = skyOp; C.sky.smat.uniforms.uOpacity.value = skyOp;
         C.sky.camera.quaternion.copy(S.q); C.sky.camera.updateMatrixWorld(); renderer.render(C.sky.scene, C.sky.camera);
       }

@@ -116,7 +116,7 @@ python -m http.server 8000
 # then open http://localhost:8000
 ```
 
-> The first load needs internet: Three.js comes from a CDN, the planet textures from GitHub, and the reference images from Wikipedia. If a texture fails to load, the app draws a procedural replacement automatically, and the info panel says so.
+> The first load needs internet: Three.js is included, but the planet maps come from GitHub, and the reference images from Wikipedia. If a texture fails to load, the app draws a procedural replacement automatically, and the info panel says so.
 
 ### Deep links
 
@@ -178,6 +178,7 @@ shaders.js     GLSL: Earth, atmosphere, Sun, rings, particles, Milky Way sky, CM
 layers.js      the five scale layers and the galaxy and cosmic-web generators
 ui.js          labels, telemetry, info panel, search, discoveries, ladder, dock
 map2d.js       2D map with live day/night line and city lights
+three.min.js   Three.js r149 (MIT, see THREE-LICENSE.txt)
 app.js         renderer, log-scale camera, fly-to paths, input, deep links
 ```
 
@@ -185,8 +186,8 @@ app.js         renderer, log-scale camera, fly-to paths, input, deep links
 
 ## 🧰 Tech at a glance
 
-- **Zero dependencies to install**: Three.js r149 loaded from CDN, everything else hand-written
-- **~240 KB of source**, 10 files, no bundler, no framework
+- **Zero dependencies to install**: Three.js r149 is included, everything else hand-written
+- **~240 KB of own source**, plus Three.js, no bundler, no framework
 - **Custom GLSL shaders** for atmosphere, Sun, rings, galaxies and the CMB
 - **Graceful fallbacks**: every remote texture has a procedural backup
 
@@ -194,7 +195,7 @@ app.js         renderer, log-scale camera, fly-to paths, input, deep links
 
 ## 🙏 Credits
 
-- **3D engine**: [Three.js](https://threejs.org)
+- **3D engine**: [Three.js](https://threejs.org), MIT License (`THREE-LICENSE.txt`)
 - **Earth and Moon textures**: from the Three.js examples
 - **Planet textures**: Planet Pixel Emporium maps (via `threex.planets`)
 - **Reference images**: Wikipedia REST API / Wikimedia Commons (credit and licence on each image's source page)
@@ -206,7 +207,7 @@ app.js         renderer, log-scale camera, fly-to paths, input, deep links
 **© 2026 Yash Dhanraj Ail. All Rights Reserved.**
 
 This is **proprietary software**, not open source. The code is public for viewing only.
-You may **not** copy, modify, distribute, host, or use any part of it (commercially or otherwise) without prior **written permission** from the author. See [`LICENSE`](LICENSE) for full terms.
+You may **not** copy, modify, distribute, host, or use any part of it (commercially or otherwise) without prior **written permission** from the author. See [`LICENSE`](LICENSE) for full terms. Three.js, the planet maps and the Wikipedia images belong to their own owners and keep their own terms.
 
 📩 For permission requests, contact via [GitHub](https://github.com/yash262626) or [LinkedIn](https://linkedin.com/in/yashail137code).
 

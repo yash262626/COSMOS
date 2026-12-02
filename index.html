@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -28,7 +28,7 @@
     <div class="ld-bar"><i id="ldFill"></i></div>
     <div class="ld-log" id="ldLog">Initialising navigation core…</div>
   </div>
-  <div class="ld-foot">Ephemerides: JPL approximate elements · Surface maps: Three.js examples &amp; threex.planets · Live reference images: Wikipedia / Wikimedia Commons</div>
+  <div class="ld-foot">Built by Yash Dhanraj Ail<br>Ephemerides: JPL approximate elements · Surface maps: Three.js examples &amp; threex.planets · Live reference images: Wikipedia / Wikimedia Commons</div>
 </div>
 
 <!-- TOP BAR -->
@@ -135,19 +135,20 @@
 </div>
 
 <div id="caption"><small id="capKicker"></small><h2 id="capTitle"></h2><p id="capSub"></p></div>
+<a id="credit" class="ui" href="https://github.com/yash262626" target="_blank" rel="noopener">Built by <b>Yash Dhanraj Ail</b></a>
 <div id="hint" class="ui"><span>DRAG</span> rotate <i></i><span>SCROLL</span> travel through scale <i></i><span>CLICK</span> any object <i></i><span>/</span> search</div>
 <div id="toast"></div>
 <div id="fatal"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
-<script>window.THREE || document.write('<script src="https://unpkg.com/three@0.149.0/build/three.min.js"><\/script>');</script>
-<script src="core.js?v=11"></script>
-<script src="data.js?v=11"></script>
-<script src="textures.js?v=11"></script>
-<script src="shaders.js?v=11"></script>
-<script src="layers.js?v=11"></script>
-<script src="ui.js?v=11"></script>
-<script src="map2d.js?v=11"></script>
-<script src="app.js?v=11"></script>
+<script src="three.min.js?v=12"></script>
+<script>window.THREE || document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"><\/script>');</script>
+<script src="core.js?v=12"></script>
+<script src="data.js?v=12"></script>
+<script src="textures.js?v=12"></script>
+<script src="shaders.js?v=12"></script>
+<script src="layers.js?v=12"></script>
+<script src="ui.js?v=12"></script>
+<script src="map2d.js?v=12"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

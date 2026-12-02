@@ -248,6 +248,11 @@ body.no-labels .poi:not(.focus):not(.home) { opacity: 0 !important; pointer-even
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 #fatal { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; text-align: center; padding: 40px; font: 400 14px/1.6 var(--mono); color: var(--ink-2); background: #01030a; }
 
+#credit { position: fixed; right: 24px; bottom: 95px; font: 400 10.5px/1 var(--mono); letter-spacing: .06em; color: var(--ink-2); text-decoration: none; text-shadow: 0 0 6px #000; }
+#credit b { font-weight: 500; color: var(--cyan); }
+#credit:hover { color: #fff; }
+@media (max-width: 900px) { #credit { right: 12px; bottom: 104px; } }
+
 /* map HUD */
 #mapHud { position: fixed; top: 86px; left: 50%; transform: translateX(-50%); text-align: center; display: none; pointer-events: none; }
 body.map-on #mapHud { display: block; }

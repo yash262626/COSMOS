@@ -66,7 +66,11 @@
       fragmentShader: `uniform float uOpacity; varying vec3 vC; void main(){ float r=length(gl_PointCoord-0.5)*2.0; float f=exp(-r*r*5.0)+exp(-r*r*30.0)*0.6; gl_FragColor=vec4(vC, f*uOpacity); }`
     });
     scene.add(C.makePoints(pos, col, size, smat));
-    return { scene, mat, smat, camera: new THREE.PerspectiveCamera(50, 1, 1, 1000) };
+    // faint far-galaxy backdrop (decorative), so deep-space views are not plain black
+    const fr = C.rng(808), FN = 5000, fp = new Float32Array(FN * 3), fc = new Float32Array(FN * 3), fs = new Float32Array(FN);
+    for (let i = 0; i < FN; i++) { const u = fr() * 2 - 1, th = fr() * 6.2832, s = Math.sqrt(1 - u * u), k = 0.25 + Math.pow(fr(), 5), c = tempColor(fr); fp.set([s * Math.cos(th) * 90, u * 90, s * Math.sin(th) * 90], i * 3); fc.set([c[0] * k, c[1] * k, c[2] * k], i * 3); fs[i] = 1.4 + Math.pow(fr(), 6) * 2.4; }
+    const fmat = smat.clone(); fmat.uniforms.uOpacity.value = 0; scene.add(C.makePoints(fp, fc, fs, fmat));
+    return { fmat, scene, mat, smat, camera: new THREE.PerspectiveCamera(50, 1, 1, 1000) };
   }
 
   /* ===================================================== SOLAR SYSTEM (unit 1,000 km) */
@@ -442,8 +446,11 @@
       mesh.scale.set(D * 1.3, D * 1.3, 1);
     }
     node.add(mesh);
-    return { o, node, mesh, mat: mesh.material, D };
+    const dot = sprite(glowTex, 0xfff0dd, 0.8); node.add(dot);
+    return { dot, o, node, mesh, mat: mesh.material, D };
   }
+  // keeps a far-away galaxy visible as a small glow; hidden once the galaxy itself is big enough
+  function dotSize(Ly, it, op) { const d = Ly.distTo(it.node), k = 1 - C.smooth(0.01, 0.05, it.D / d), s = d * 0.014; it.dot.visible = k > 0.01; it.dot.scale.set(s, s, 1); it.dot.material.opacity = 0.8 * op * k; }
   function buildLocal() {
     const Ly = new Layer('local', KLY, C.GC, [21.3, 22.3, 25.0, 25.8], 4e4), R = Ly.root;
     R.userData.origin = C.GC;
@@ -463,7 +470,8 @@
       const dm = SH.points({ minPx: 1.0, maxPx: 10, normal: true, gain: 0.45, near0: 0.5, near1: 4 }); if (g.dust) node.add(C.makePoints(g.dust.pos, g.dust.col, g.dust.size, dm));
       const ext = opts.R * 2.6; const pl = new THREE.Mesh(new THREE.PlaneGeometry(ext, ext), SH.plane(new THREE.CanvasTexture(glowFromParticles(g, ext, 0, 512)), { opacity: 0.6 }));
       pl.rotation.x = -Math.PI / 2; node.add(pl);
-      Ly.items.push({ o, node, mats: [m, dm], planes: [pl] });
+      const dot = sprite(glowTex, 0xfff0dd, 0.8); node.add(dot);
+      Ly.items.push({ dot, D: opts.R * 2, o, node, mats: [m, dm], planes: [pl] });
     };
     particleGal(C.byId.andromeda, { seed: 31, count: 70000, R: 76, scaleLen: 17, bulgeR: 7, bar: null, arms: [{ rs: 30, phase: 0, weight: 1, rmin: 12, rmax: 80 }, { rs: 30, phase: Math.PI, weight: 1, rmin: 12, rmax: 80 }], ring: { r: 33, w: 3, f: 0.18 }, pitch: 9, armWidth: 2.2, thick: 0.9, fBulge: 0.26, fArm: 0.3, hii: 0.04, size: 0.22, dust: true, gain: 0.17 });
     particleGal(C.byId.triangulum, { seed: 33, count: 26000, R: 30, scaleLen: 8, bulgeR: 1.5, bar: null, arms: [{ rs: 8, phase: 0, weight: 1, rmin: 2, rmax: 32 }, { rs: 8, phase: Math.PI, weight: 1, rmin: 2, rmax: 32 }], pitch: 22, armWidth: 1.6, thick: 0.5, fBulge: 0.08, fArm: 0.6, hii: 0.07, size: 0.13, dust: false, gain: 0.17 });
@@ -483,6 +491,7 @@
       this.mwMat.uniforms.uOpacity.value = mwk; this.mwPlane.material.opacity = 0.7 * mwk;
       this.fieldMat.uniforms.uOpacity.value = op * C.smooth(22.3, 23.2, S.L);
       this.items.forEach((it) => {
+        dotSize(this, it, op);
         if (it.mats) { it.mats.forEach((m) => { m.uniforms.uOpacity.value = op; }); it.planes.forEach((p) => { p.material.opacity = 0.6 * op; }); }
         else it.mat.opacity = 0.95 * op;
       });
@@ -521,9 +530,9 @@
     // supergalactic disc around the Local Supercluster
     const sgN = v3(C.gal(47.37, 6.32, 1)).normalize(), vir = loc(C.byId.virgo);
     const t1 = new V3().crossVectors(sgN, new V3(0, 1, 0)).normalize(), t2 = new V3().crossVectors(sgN, t1);
-    for (let i = 0; i < 2600; i++) { const a = r() * 6.2832, q = Math.abs(C.gauss(r)) * 32; const p = vir.clone().multiplyScalar(0.55).add(t1.clone().multiplyScalar(Math.cos(a) * q)).add(t2.clone().multiplyScalar(Math.sin(a) * q)).add(sgN.clone().multiplyScalar(C.gauss(r) * 3)); push(p.x, p.y, p.z, [0.5, 0.5, 0.55], 0.07); }
+    for (let i = 0; i < 2600; i++) { const a = r() * 6.2832, q = Math.abs(C.gauss(r)) * 32; const p = vir.clone().multiplyScalar(0.55).add(t1.clone().multiplyScalar(Math.cos(a) * q)).add(t2.clone().multiplyScalar(Math.sin(a) * q)).add(sgN.clone().multiplyScalar(C.gauss(r) * 3)); push(p.x, p.y, p.z, [0.6, 0.6, 0.68], 0.3); }
     // clusters
-    [['virgo', 1600, 3.2], ['coma', 1500, 4.5], ['fornax', 350, 1.4]].forEach(([id, n, sig]) => { const c = loc(C.byId[id]); for (let i = 0; i < n; i++) push(c.x + C.gauss(r) * sig, c.y + C.gauss(r) * sig, c.z + C.gauss(r) * sig, [0.6, 0.52, 0.42], 0.08); });
+    [['virgo', 1600, 3.2], ['coma', 1500, 4.5], ['fornax', 350, 1.4]].forEach(([id, n, sig]) => { const c = loc(C.byId[id]); for (let i = 0; i < n; i++) push(c.x + C.gauss(r) * sig, c.y + C.gauss(r) * sig, c.z + C.gauss(r) * sig, [0.75, 0.65, 0.52], 0.3); });
     Ly.webMat = SH.points({ minPx: 1.0, maxPx: 4, near0: 1.5, near1: 12, keep: true, gain: 0.85 });
     R.add(C.makePoints(new Float32Array(P), new Float32Array(Cc), new Float32Array(Sz), Ly.webMat));
     P.length = 0; Cc.length = 0; Sz.length = 0;
@@ -543,6 +552,8 @@
     Ly.cmbMat = SH.cmb(); const cmb = new THREE.Mesh(new THREE.SphereGeometry(46500, 96, 64), Ly.cmbMat); R.add(cmb);
     // named galaxies
     C.catalog.filter((o) => o.layer === 'cosmic' && o.kind === 'galaxy' && o.pos).forEach((o, i) => Ly.items.push(galaxyVisual(o, MLY, R, i + 3)));
+    // Stephan's Quintet: five galaxies (procedural stand-ins)
+    { const sq = C.byId.stephan; [[0, 0, 0, 5.5e4], [1.2e5, 4e4, 0, 4e4], [-1.1e5, 7e4, 3e4, 4.5e4], [-6e4, -1.1e5, -4e4, 5e4], [1.4e5, -8e4, 5e4, 3.5e4]].forEach((g, i) => Ly.items.push(galaxyVisual({ radec: sq.radec, pos: [sq.pos[0] + g[0] * LY, sq.pos[1] + g[1] * LY, sq.pos[2] + g[2] * LY], radius: g[3] * LY, incl: 30 + i * 12, pa: i * 40 }, MLY, R, i + 20))); }
     C.byId.universe.pos = C.GC.slice(); C.byId.cosmicweb.pos = C.GC.slice();
     Ly.update = function (S) {
       const op = this.op; this.root.visible = op > 0.004; if (!this.root.visible) return;
@@ -551,7 +562,7 @@
       this.outerMat.uniforms.uOpacity.value = op * C.smooth(25.0, 25.9, L);
       this.flowMat.uniforms.uOpacity.value = op * C.smooth(24.3, 24.9, L) * (1 - C.smooth(25.9, 26.5, L));
       this.cmbMat.uniforms.uOpacity.value = op * C.smooth(25.8, 26.7, L);
-      this.items.forEach((it) => { it.mat.opacity = 0.95 * op; });
+      this.items.forEach((it) => { dotSize(this, it, op); it.mat.opacity = 0.95 * op; });
     };
     return Ly;
   }

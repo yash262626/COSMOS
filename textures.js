@@ -158,7 +158,7 @@
     TX.total++; TX.pending++;
     const finish = (ok) => { TX.pending--; TX.done++; TX.listeners.forEach((f) => f(label || key, ok)); };
     loader.load(url, (t) => { t.anisotropy = 8; TX.images[key] = t.image; onReady && onReady(t); finish(true); }, undefined, () => {
-      const c = genFn(); tex.image = c; tex.needsUpdate = true; TX.images[key] = c; TX.procedural[key] = true; finish(false);
+      const c = genFn(); tex.dispose(); tex.image = c; tex.needsUpdate = true; TX.images[key] = c; TX.procedural[key] = true; finish(false);
     });
     return tex;
   };
