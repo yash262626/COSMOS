@@ -254,7 +254,7 @@
       x.drawImage(C.tex.galaxy({ type: o.kind === 'galaxy' && !o.elliptical ? 'spiral' : o.elliptical ? 'elliptical' : 'irregular', seed: o.name.length, size: 400 }), 120, 0, 400, 400);
     }
     const img = $('infoImg'); img.src = c.toDataURL('image/jpeg', 0.85); img.classList.add('ok'); img.parentNode.classList.add('loaded');
-    $('infoCap').innerHTML = isReal ? `<span class="tag real">TEXTURE MAP</span>Global surface map used for this render. ${why || ''}` : `<span class="tag proc">PROCEDURAL RENDER</span>Not an observation — generated visualisation. ${why || ''}`;
+    $('infoCap').innerHTML = isReal ? `<span class="tag real">TEXTURE MAP</span>Global surface map used for this render${key === 'pluto' ? '' : ' by Solar System Scope (CC BY 4.0)'}. ${why || ''}` : `<span class="tag proc">PROCEDURAL RENDER</span>Not an observation — generated visualisation. ${why || ''}`;
   }
   function loadImage(o) {
     const img = $('infoImg'), wrap = img.parentNode; img.classList.remove('ok'); wrap.classList.remove('loaded'); img.removeAttribute('src'); $('infoCap').textContent = 'Retrieving reference imagery…';

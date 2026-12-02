@@ -7,15 +7,16 @@
   C.addObject = add;
 
   /* level: 0 solar · 1 galactic · 2 local group · 3 cosmic.  layer: solar|neigh|galaxy|local|cosmic */
-  const IMG_TEX = 'https://raw.githubusercontent.com/jeromeetienne/threex.planets/master/images/';
-  const IMG_3 = 'https://raw.githubusercontent.com/mrdoob/three.js/r149/examples/textures/planets/';
+  // Maps: Solar System Scope, CC BY 4.0 (see textures/CREDITS.txt). Pluto is not in that set.
+  // A page opened straight from disk may not read local images, so it uses the online copy.
+  const T = location.protocol === 'file:' ? 'https://yash262626.github.io/COSMOS/textures/2k_' : 'textures/2k_';
   C.TEX_URLS = {
-    earthDay: IMG_3 + 'earth_atmos_2048.jpg', earthNight: IMG_3 + 'earth_lights_2048.png', earthClouds: IMG_3 + 'earth_clouds_1024.png',
-    earthSpec: IMG_3 + 'earth_specular_2048.jpg', moon: IMG_3 + 'moon_1024.jpg',
-    mercury: IMG_TEX + 'mercurymap.jpg', venus: IMG_TEX + 'venusmap.jpg', mars: IMG_TEX + 'marsmap1k.jpg', jupiter: IMG_TEX + 'jupitermap.jpg',
-    saturn: IMG_TEX + 'saturnmap.jpg', saturnRing: IMG_TEX + 'saturnringcolor.jpg', uranus: IMG_TEX + 'uranusmap.jpg', neptune: IMG_TEX + 'neptunemap.jpg', pluto: IMG_TEX + 'plutomap1k.jpg'
+    earthDay: T + 'earth_daymap.jpg', earthNight: T + 'earth_nightmap.jpg', earthClouds: T + 'earth_clouds.jpg', earthSpec: T + 'earth_specular_map.jpg',
+    moon: T + 'moon.jpg', mercury: T + 'mercury.jpg', venus: T + 'venus_atmosphere.jpg', mars: T + 'mars.jpg', jupiter: T + 'jupiter.jpg',
+    saturn: T + 'saturn.jpg', saturnRing: T + 'saturn_ring_alpha.png', uranus: T + 'uranus.jpg', neptune: T + 'neptune.jpg',
+    pluto: 'https://raw.githubusercontent.com/jeromeetienne/threex.planets/master/images/plutomap1k.jpg'
   };
-
+  if (window.COSMOS_MAPS) Object.keys(C.TEX_URLS).forEach((k) => { const f = C.TEX_URLS[k].split('/').pop(); if (window.COSMOS_MAPS[f]) C.TEX_URLS[k] = window.COSMOS_MAPS[f]; });
   /* ================= SUN & PLANETS ================= */
   add({ id: 'sun', name: 'Sun', kind: 'star', layer: 'solar', level: 0, radius: 695700 * KM, type: 'G2V yellow dwarf star', system: 'Solar System',
     wiki: 'Sun', tags: ['star', 'sol'], pole: [286.13, 63.87], rot: 25.38,

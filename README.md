@@ -116,7 +116,7 @@ python -m http.server 8000
 # then open http://localhost:8000
 ```
 
-> The first load needs internet: Three.js is included, but the planet maps come from GitHub, and the reference images from Wikipedia. If a texture fails to load, the app draws a procedural replacement automatically, and the info panel says so.
+> The first load needs internet: Three.js is included, and so are the planet maps (except Pluto, which loads from GitHub), and the reference images from Wikipedia. If a texture fails to load, the app draws a procedural replacement automatically, and the info panel says so.
 
 ### Deep links
 
@@ -160,7 +160,8 @@ As you zoom, the layers fade into each other. The point the camera looks at move
 
 | Source | Used for |
 |---|---|
-| Texture maps from public GitHub projects | Earth, Moon, planets. The original image sources were not checked. |
+| [Solar System Scope](https://www.solarsystemscope.com/textures/) maps, CC BY 4.0 | Earth, Moon, planets, Saturn's rings |
+| `threex.planets` map | Pluto only. Its original source was not checked. |
 | Wikipedia / Wikimedia Commons | Reference images in the info panels, tagged **Reference image** or **Illustration** |
 | Procedural (generated in code) | Galaxy, nebula and cosmic-web visuals, tagged **Procedural render**. Nothing generated is passed off as a photograph. |
 
@@ -178,6 +179,7 @@ shaders.js     GLSL: Earth, atmosphere, Sun, rings, particles, Milky Way sky, CM
 layers.js      the five scale layers and the galaxy and cosmic-web generators
 ui.js          labels, telemetry, info panel, search, discoveries, ladder, dock
 map2d.js       2D map with live day/night line and city lights
+textures/      planet maps by Solar System Scope (CC BY 4.0)
 three.min.js   Three.js r149 (MIT, see THREE-LICENSE.txt)
 app.js         renderer, log-scale camera, fly-to paths, input, deep links
 ```
@@ -196,8 +198,8 @@ app.js         renderer, log-scale camera, fly-to paths, input, deep links
 ## 🙏 Credits
 
 - **3D engine**: [Three.js](https://threejs.org), MIT License (`THREE-LICENSE.txt`)
-- **Earth and Moon textures**: from the Three.js examples
-- **Planet textures**: Planet Pixel Emporium maps (via `threex.planets`)
+- **Planet maps**: [Solar System Scope](https://www.solarsystemscope.com/textures/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (see `textures/CREDITS.txt`)
+- **Pluto map**: `threex.planets`
 - **Reference images**: Wikipedia REST API / Wikimedia Commons (credit and licence on each image's source page)
 - **Orbital elements**: JPL Solar System Dynamics, *Approximate Positions of the Planets*
 - **Fonts**: Syncopate, Inter, JetBrains Mono (Google Fonts)
